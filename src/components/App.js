@@ -1,13 +1,22 @@
+import { useState } from "react";
 
-import React from "react";
-import './../styles/App.css';
-
-const App = () => {
-  return (
-    <div>
-        {/* Do not remove the main div */}
-    </div>
+function App(){
+  const [name,setName] = useState("");
+  function handleName(e){
+   setName(e.target.value);
+  }
+  return(
+    <>
+       <div id="main">
+        <div>
+          <label htmlFor="name">Enter your name: </label>
+        </div>
+        <input type="text" id="name" value={name} onChange={handleName}/>
+        {
+          name && <p>Hello, {name}!</p>
+        }
+       </div>
+    </>
   )
 }
-
-export default App
+export default App;
